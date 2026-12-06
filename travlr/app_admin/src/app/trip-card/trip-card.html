@@ -1,0 +1,21 @@
+<div class="card h-100">
+  <div class="card-header">
+    <strong>{{ trip().name }}</strong>
+    <span class="text-muted"> ({{ trip().code }})</span>
+  </div>
+  <img class="card-img-top" src="http://localhost:3000/images/{{ trip().image }}" alt="{{ trip().name }}">
+  <div class="card-body">
+    <h6 class="card-subtitle mb-2 text-muted">{{ trip().resort }}</h6>
+    <p class="card-text mb-1">
+      {{ trip().length }} starting {{ trip().start | date: 'mediumDate' }}
+    </p>
+    <p class="card-text mb-2">
+      <strong>{{ trip().perPerson }}</strong> per person
+    </p>
+    <div class="card-text" [innerHTML]="trip().description"></div>
+  </div>
+  <div class="card-footer d-flex gap-2">
+    <button class="btn btn-info btn-sm" (click)="editTrip(trip())">Edit Trip</button>
+    <button class="btn btn-danger btn-sm" (click)="deleteTrip(trip())">Delete Trip</button>
+  </div>
+</div>
