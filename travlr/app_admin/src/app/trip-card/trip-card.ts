@@ -3,6 +3,7 @@ import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { TripDataService } from '../services/trip-data';
 import { Trip } from '../models/trip';
+import { AuthenticationService } from '../services/authentication';
 
 @Component({
   selector: 'app-trip-card',
@@ -13,9 +14,14 @@ import { Trip } from '../models/trip';
 export class TripCardComponent {
   private router = inject(Router);
   private tripDataService = inject(TripDataService);
+  private authenticationService = inject(AuthenticationService);
 
   trip = input.required<Trip>();
   deleted = output<void>();
+
+  isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
+  }
 
   editTrip(trip: Trip): void {
     localStorage.removeItem('tripCode');

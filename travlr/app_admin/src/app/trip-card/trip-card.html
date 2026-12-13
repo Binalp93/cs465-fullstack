@@ -14,8 +14,10 @@
     </p>
     <div class="card-text" [innerHTML]="trip().description"></div>
   </div>
-  <div class="card-footer d-flex gap-2">
-    <button class="btn btn-info btn-sm" (click)="editTrip(trip())">Edit Trip</button>
-    <button class="btn btn-danger btn-sm" (click)="deleteTrip(trip())">Delete Trip</button>
-  </div>
+  @if (isLoggedIn()) {
+    <div class="card-footer d-flex gap-2">
+      <button class="btn btn-info btn-sm" (click)="editTrip(trip())">Edit Trip</button>
+      <button class="btn btn-danger btn-sm" (click)="deleteTrip(trip())">Delete Trip</button>
+    </div>
+  }
 </div>

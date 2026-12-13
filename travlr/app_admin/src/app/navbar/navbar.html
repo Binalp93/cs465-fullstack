@@ -1,0 +1,19 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">Travlr Getaways Admin</a>
+    <div class="navbar-nav me-auto">
+      <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Trips</a>
+      @if (isLoggedIn()) {
+        <a class="nav-link" routerLink="/add-trip" routerLinkActive="active">Add Trip</a>
+      }
+    </div>
+    <div class="navbar-nav">
+      @if (isLoggedIn()) {
+        <span class="navbar-text me-3">Signed in as {{ userName() }}</span>
+        <a class="nav-link" href="" (click)="$event.preventDefault(); onLogout()">Log Out</a>
+      } @else {
+        <a class="nav-link" routerLink="/login" routerLinkActive="active">Log In</a>
+      }
+    </div>
+  </div>
+</nav>

@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { TripCardComponent } from '../trip-card/trip-card';
 import { TripDataService } from '../services/trip-data';
 import { Trip } from '../models/trip';
+import { AuthenticationService } from '../services/authentication';
 
 @Component({
   selector: 'app-trip-listing',
@@ -13,6 +14,7 @@ import { Trip } from '../models/trip';
 export class TripListingComponent implements OnInit {
   private tripDataService = inject(TripDataService);
   private router = inject(Router);
+  private authenticationService = inject(AuthenticationService);
 
   trips = signal<Trip[]>([]);
   message = signal('');
@@ -34,6 +36,10 @@ export class TripListingComponent implements OnInit {
         console.log('Error: ' + err.message);
       }
     });
+  }
+
+  isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
   }
 
   addTrip(): void {
