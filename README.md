@@ -1,4 +1,3 @@
-# cs465-fullstack
 # Travlr Getaways – CS-465 Full Stack Development I
 
 **Author:** Binal Patel
